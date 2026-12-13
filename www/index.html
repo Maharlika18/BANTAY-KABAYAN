@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<title>Bantay Kabayan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0038A8">
+
+
+<style>
+:root{--blue:#0038A8;--red:#CE1126;--gold:#FCD116;--bg:#f6f4ee;--card:#fff;--ink:#14213d;--mut:#5b6478;--line:#e3dfd2;--ok:#1b8a4b;--warn:#c27c00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1326;--card:#161f3a;--ink:#f1f3fa;--mut:#a3adc7;--line:#26325a;--ok:#4cd68a;--warn:#f2b83b}}
+:root[data-theme="dark"]{--bg:#0d1326;--card:#161f3a;--ink:#f1f3fa;--mut:#a3adc7;--line:#26325a;--ok:#4cd68a;--warn:#f2b83b}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+header{background:var(--blue);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header svg{width:44px;height:44px;flex:none}header h1{font-size:19px;margin:0;line-height:1.1}header small{opacity:.85;font-size:12px}
+header .sp{flex:1}
+.btn{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--blue);color:#fff;min-height:44px}
+.btn.red{background:var(--red)}.btn.gold{background:var(--gold);color:#1a1a1a}.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+@media (prefers-color-scheme:dark){.btn.ghost{color:#9db7ff;border-color:#9db7ff}}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:8px 2px;font:inherit;font-size:12px;cursor:pointer;min-height:56px}
+nav button span{display:block;font-size:22px}nav button.on{color:var(--blue);font-weight:700}
+@media (prefers-color-scheme:dark){nav button.on{color:var(--gold)}}
+main{max-width:1000px;margin:0 auto;padding:16px 14px 100px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 6px;font-size:20px}h3{margin:0 0 8px;font-size:16px}p{margin:6px 0}.mut{color:var(--mut);font-size:14px}
+textarea,input,select{width:100%;font:inherit;padding:11px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:110px;resize:vertical}label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px;color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 140px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.verdict{border-radius:14px;padding:14px;margin-top:12px;border-left:8px solid}
+.v-ok{background:rgba(27,138,75,.12);border-color:var(--ok)}.v-warn{background:rgba(194,124,0,.14);border-color:var(--warn)}.v-bad{background:rgba(206,17,38,.13);border-color:var(--red)}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--gold);color:#222}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:10px 18px;border-radius:99px;border:1.5px solid var(--blue);background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.chip.on{background:var(--blue);color:#fff}
+.m{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--gold))}
+.spike{color:var(--red);font-weight:700}.hide{display:none}
+dialog{border:0;border-radius:18px;padding:0;max-width:440px;width:92%;background:var(--card);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog .in{padding:20px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:#111;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;z-index:20}
+@media (min-width:900px){nav{top:0;bottom:auto;right:auto;width:92px;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding-top:84px}main,header{margin-left:92px}header{margin-left:0;padding-left:108px}main{padding-bottom:40px}.toast{bottom:24px}}
+</style>
+</head>
+<body>
+<header>
+<div id="logo"></div>
+<div><h1>Bantay Kabayan</h1><small>Ligtas • Ambagan • Presyo</small></div><div class="sp"></div>
+<button class="btn gold" id="donTop">♥ Suporta</button>
+</header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
+<div class="toast hide" id="toast"></div>
+
+<script>
+// ===== SETUP: ilagay ng may-ari ang totoong detalye ng BPI account dito =====
+const DONATE={initials:"LCM",amounts:[50,100,150,200],methods:[{name:"BPI Savings",number:"4059445988"},{name:"GCash",number:"09616983098"}]};
+
+const ICON=`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Bantay Kabayan"><path d="M60 6 106 22v40c0 28-20 46-46 54C34 108 14 90 14 62V22z" fill="#0038A8"/><path d="M14 62c0 28 20 46 46 54 26-8 46-26 46-54z" fill="#CE1126"/><path d="M60 6 106 22v6H14v-6z" fill="#fff"/><g transform="translate(60 58)" fill="#FCD116"><circle r="17"/>${[0,45,90,135,180,225,270,315].map(a=>`<path transform="rotate(${a})" d="M-3.5-21h7L0-34z"/>`).join("")}</g><text x="60" y="66" text-anchor="middle" font-size="22" font-weight="800" fill="#0038A8" font-family="Arial">₱</text><g fill="#FCD116"><circle cx="30" cy="40" r="3"/><circle cx="90" cy="40" r="3"/><circle cx="60" cy="24" r="3"/></g></svg>`;
+document.getElementById("logo").innerHTML=ICON;
+(function(){const l=document.createElement("link");l.rel="icon";l.href="data:image/svg+xml,"+encodeURIComponent(ICON);document.head.appendChild(l)})();
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("bk:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("bk:"+k,JSON.stringify(v))}catch(e){}}};
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.remove("hide");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add("hide"),2200)}
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast("Nakopya na!")}catch(e){const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("Nakopya na!")}catch(x){toast("Hindi makopya, i-select na lang")}a.remove()}}
+
+// ===== Shared community data (db) with offline fallback =====
+let db=null,remoteReports=[],remotePrices=[];
+const localReports=store.get("reports",[]),localPrices=store.get("prices",[]);
+(async()=>{try{if(!window.claude)return;db=await claude.use("db");if(!db)return;
+db.collection("reports").orderBy("ts","desc").limit(300).onSnapshot(s=>{remoteReports=s.docs.map(d=>d.data());if(tab==="bantay")paintCommunity()},()=>{});
+db.collection("prices").orderBy("ts","desc").limit(1000).onSnapshot(s=>{remotePrices=s.docs.map(d=>d.data());if(tab==="palengke")render()},()=>{})}catch(e){db=null}})();
+async function shareRemote(col,obj){if(!db)return false;try{await db.collection(col).add(obj);return true}catch(e){return false}}
+const allReports=()=>[...remoteReports,...localReports];
+const allPrices=()=>{const seen=new Set(),o=[];[...remotePrices,...localPrices].forEach(p=>{const k=p.item+p.area+p.price+p.ts;if(!seen.has(k)){seen.add(k);o.push(p)}});return o};
+
+// ===== 1. BANTAY: scam engine =====
+const RULES=[
+[/\b(otp|one[- ]?time (pin|password)|mpin|pin code|cvv|password)\b/i,35,"Humihingi ng OTP/PIN/password. Walang lehitimong bangko o e-wallet ang nanghihingi nito."],
+[/\b(nanalo ka|you(?:'|’)?ve won|congratulations|claim (your )?(prize|reward)|ikaw ang napili|free gift|libreng (load|pera|ayuda))\b/i,35,"Pangakong premyo o libreng ayuda. Klasikong pain ng scammer."],
+[/\b(gcash|maya|paymaya|bpi|bdo|unionbank|metrobank|landbank|seabank|gotyme|shopee|lazada|j&t|lbc|flash express|ninja ?van|sss|philhealth|pag-?ibig|bir|lto)\b[^.]{0,80}\b(suspend|suspended|deactivat|locked|na-?block|limit(ed)?|verify|i-?verify|update|i-?update|expire)/i,35,"Nagpapanggap na kilalang kumpanya at nagbababala ng account suspension. Pumunta lang sa opisyal na app, huwag sa link."],
+[/\b(within|sa loob ng|loob ng)\s*\d+\s*(hour|oras|minuto|minutes|day|araw)|\b(urgent|agad|ngayon na|last chance|huling pagkakataon|bilisan)\b/i,20,"Pinipilit kang magmadali. Taktika ito para hindi ka makapag-isip."],
+[/\b(bit\.ly|tinyurl|t\.co|cutt\.ly|rb\.gy|shorturl|is\.gd|ow\.ly|s\.id)\//i,25,"Gumagamit ng shortened link na nagtatago ng tunay na destinasyon."],
+[/https?:\/\/[^\s]*\.(xyz|top|click|icu|vip|shop|site|online|cfd|live|work|gq|tk|ml)\b/i,25,"Kahina-hinalang domain ending na madalas gamitin sa scam."],
+[/https?:\/\/[^\s]*(gcash|maya|bpi|bdo|shopee|lazada|lbc|jnt|sss)[^\s/]*[-_.0-9][^\s/]*\.[a-z]+/i,35,"Peke ang itsura ng link: may dagdag na salita o numero sa pangalan ng kilalang brand."],
+[/\bhttp:\/\//i,12,"Hindi secure (http) ang link."],
+[/\b(send|ipadala|magpadala|bayaran|i-?send)\b[^.]{0,60}\b(fee|processing|tax|bayad|deposit|registration|shipping)\b|\b(processing|release|claim) fee\b/i,35,"Humihingi ng paunang bayad bago ibigay ang premyo/loan/trabaho."],
+[/\b(work from home|online job|part[- ]?time|kumita ng|earn)\b[^.]{0,80}(₱|php|pesos?|\d{3,}\s*(a day|per day|kada araw|\/day|daily))/i,30,"Alok na trabaho na sobrang laki ng kita sa maikling oras."],
+[/\b(like|subscribe|rate|i-?like)\b[^.]{0,50}\b(task|trabaho|bayad|earn|kumita)\b/i,30,"Task scam: nagsisimula sa maliit na bayad, tapos hihingan ka na ng malaking puhunan."],
+[/\b(package|parcel|delivery|order)\b[^.]{0,80}\b(failed|hold|naka-?hold|address|incomplete|re-?schedule|kulang)/i,25,"Pekeng delivery notice. I-check ang tracking sa opisyal na app ng courier."],
+[/\b(loan|utang|cash loan)\b[^.]{0,80}\b(approved|aprubado|no collateral|walang collateral|walang requirements|instant)\b/i,25,"Pekeng loan approval. Kadalasan may hihinging fee o personal na data."],
+[/\b(wrong (send|transfer)|na-?send ko (po )?sa (inyo|iyo)|maling (send|padala))\b/i,30,"“Wrong send” scam: pilit na pinababalik ang pera na hindi mo naman natanggap o peke ang resibo."],
+[/\b(crypto|bitcoin|usdt|forex|guaranteed (profit|return)|doble ang pera|double your money)\b/i,25,"Garantisadong tubo ay babala ng investment scam."],
+[/\b(this is your (son|daughter|friend)|new number|bagong number ko|si mama ito|nasa ospital|emergency)\b[^.]{0,80}\b(send|padala|load|gcash)/i,25,"Posibleng nagpapanggap na kamag-anak. Tawagan ang tunay na tao sa kilalang numero."]];
+const URLRE=/(https?:\/\/[^\s]+|\b[a-z0-9-]+(\.[a-z0-9-]+)+\/[^\s]*)/gi,NUMRE=/(\+?63|0)9\d{2}[\s-]?\d{3}[\s-]?\d{4}/g;
+const normNum=n=>n.replace(/\D/g,"").replace(/^63/,"0");
+function analyze(t){let score=0;const why=[];RULES.forEach(([re,w,msg])=>{if(re.test(t)){score+=w;why.push(msg)}});
+const urls=t.match(URLRE)||[],nums=(t.match(NUMRE)||[]).map(normNum);const reps=allReports();let hit=null;
+reps.forEach(r=>{const v=String(r.v||"").toLowerCase();if(!v)return;if(nums.includes(normNum(v))||urls.some(u=>u.toLowerCase().includes(v)))hit=r});
+if(hit){score+=60;why.unshift("Naiulat na ng komunidad ang numero/link na ito"+(hit.note?": “"+hit.note+"”":".")) }
+return{score:Math.min(score,100),why,urls,nums}}
+function verdict(a){if(a.score>=55)return["v-bad","🚨 SCAM — HUWAG PINDUTIN, HUWAG SAGUTIN","Malaki ang tsansa na panloloko ito."];
+if(a.score>=25)return["v-warn","⚠️ KAHINA-HINALA — mag-ingat","May mga palatandaan ng scam. I-verify muna sa opisyal na channel."];
+return["v-ok","✅ Walang halatang palatandaan","Hindi ito garantiya ng kaligtasan. Huwag pa ring magbigay ng OTP o magpadala ng pera sa hindi kilala."]}
+function viewBantay(){return`<div class="grid"><section class="card"><h2>🛡️ Bantay Scam</h2><p class="mut">I-paste ang text, chat, o link na pinagdududahan mo. Sinusuri ito sa mismong phone mo, hindi ipinapadala kahit saan.</p>
+<label for="sc">Ilagay dito</label><textarea id="sc" placeholder="Halimbawa: GCash: Na-suspend ang account mo. I-verify sa http://gcash-ph.xyz/login sa loob ng 2 oras"></textarea>
+<div class="row" style="margin-top:10px"><button class="btn" id="chk">Suriin</button><button class="btn ghost" id="rep">Iulat bilang scam</button></div><div id="res"></div></section>
+<section class="card"><h3>📣 Iniulat ng komunidad</h3><p class="mut">Mga numero at link na iniulat ng mga kabayan.</p><div id="comm"></div>
+<label for="rv">Numero o link na iuulat</label><input id="rv" placeholder="09XX XXX XXXX o domain.com"><label for="rn">Maikling tala (optional)</label><input id="rn" placeholder="Hal. nagpanggap na J&T"><button class="btn red" style="margin-top:10px;width:100%" id="sub">Ipadala ang ulat</button></section>
+<section class="card"><h3>📋 Gabay ng Kabayan</h3><p class="mut">• Walang tunay na bangko ang hihingi ng OTP.<br>• Kapag may premyo na “kailangan ng fee”, scam iyon.<br>• Tawagan ang kamag-anak sa lumang numero bago magpadala.<br>• I-report sa bangko/e-wallet at sa <b>NBI Cybercrime</b> o <b>PNP-ACG</b>.</p></section></div>`}
+function paintCommunity(){const el=$("#comm");if(!el)return;const r=allReports().slice(0,6);el.innerHTML=r.length?r.map(x=>`<div class="m"><div><b>${esc(x.v)}</b><div class="mut">${esc(x.note||"")}</div></div><span class="tag">scam</span></div>`).join(""):'<p class="mut">Wala pang ulat. Ikaw ang maging una!</p>'}
+function bindBantay(){paintCommunity();
+$("#chk").onclick=()=>{const t=$("#sc").value.trim();if(!t){toast("Mag-paste muna ng text");return}const a=analyze(t),[c,h,s]=verdict(a);
+$("#res").innerHTML=`<div class="verdict ${c}"><b style="font-size:18px">${h}</b><div class="bar" style="margin:8px 0"><i style="width:${a.score}%"></i></div><p class="mut">Antas ng panganib: ${a.score}/100. ${s}</p>${a.why.length?"<ul>"+a.why.map(w=>`<li>${esc(w)}</li>`).join("")+"</ul>":""}</div>`};
+$("#rep").onclick=()=>{const t=$("#sc").value.trim();const u=(t.match(URLRE)||[])[0],n=(t.match(NUMRE)||[])[0];$("#rv").value=u||n||"";$("#rn").value=t.slice(0,60);$("#rv").focus();toast(u||n?"Handa na ang ulat sa ibaba":"Walang nakitang link/numero, ilagay mano-mano")};
+$("#sub").onclick=async()=>{const v=$("#rv").value.trim();if(v.length<5){toast("Maglagay ng numero o link");return}const o={v:v.slice(0,120),note:$("#rn").value.trim().slice(0,100),ts:Date.now()};localReports.unshift(o);store.set("reports",localReports.slice(0,200));const ok=await shareRemote("reports",o);paintCommunity();$("#rv").value=$("#rn").value="";toast(ok?"Salamat, kabayan! Naibahagi sa lahat.":"Naka-save sa phone mo. Magiging shared kapag online/naka-sign in.")}}
+
+// ===== 2. PALUWAGAN =====
+let pw=store.get("pw",[]);const savePw=()=>store.set("pw",pw);
+const FREQ={linggo:"Lingguhan",kinsenas:"Kinsenas (15/30)",buwan:"Buwanan"};const peso=n=>"₱"+Number(n).toLocaleString("en-PH");
+function viewPaluwagan(){return`<div class="grid"><section class="card"><h2>🤝 Paluwagan Manager</h2><p class="mut">Para sa ambagan, paluwagan, at group savings. Malinaw ang listahan, walang awayan.</p>
+<label for="pn">Pangalan ng grupo</label><input id="pn" placeholder="Hal. Paluwagan ng Barkada 2027"><div class="row"><div><label for="pa">Hulog bawat ikot (₱)</label><input id="pa" type="number" min="1" inputmode="numeric" placeholder="500"></div><div><label for="pf">Kailan</label><select id="pf">${Object.entries(FREQ).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div></div>
+<label for="pm">Mga miyembro (isa bawat linya, ayon sa pagkakasunod ng kuha)</label><textarea id="pm" placeholder="Maria&#10;Juan&#10;Ate Gina"></textarea><button class="btn" style="margin-top:10px;width:100%" id="pc">Gumawa ng paluwagan</button></section>
+<div id="pl">${pw.length?pw.map(pwCard).join(""):'<section class="card"><p class="mut">Wala ka pang paluwagan. Gumawa na sa kaliwa.</p></section>'}</div></div>`}
+function pwCard(g,i){const mem=g.members,r=g.round,done=r>=mem.length,paid=mem.filter((_,j)=>g.paid[r+"-"+j]).length,pot=g.amt*mem.length;
+return`<section class="card"><div class="row"><h3 style="flex:3">${esc(g.name)}</h3><button class="btn ghost" data-del="${i}" style="flex:0 0 auto" aria-label="Burahin">🗑</button></div><p class="mut">${peso(g.amt)} • ${FREQ[g.freq]} • Kabuuang kuha: <b>${peso(pot)}</b></p>
+${done?'<p class="tag">🎉 Tapos na ang lahat ng ikot!</p>':`<p>Ikot ${r+1} ng ${mem.length}: <b>${esc(mem[r])}</b> ang kukuha.</p><div class="bar"><i style="width:${paid/mem.length*100}%"></i></div><p class="mut">${paid}/${mem.length} nakahulog</p>
+${mem.map((n,j)=>`<div class="m"><span>${esc(n)}${j===r?" ⭐":""}</span><button class="chip ${g.paid[r+"-"+j]?"on":""}" data-t="${i}:${j}">${g.paid[r+"-"+j]?"✓ Hulog na":"Hindi pa"}</button></div>`).join("")}
+<div class="row" style="margin-top:10px"><button class="btn ghost" data-rem="${i}">📋 Kopyahin ang paalala</button><button class="btn" data-next="${i}" ${paid<mem.length?"disabled style='opacity:.5'":""}>Susunod na ikot →</button></div>`}</section>`}
+function bindPw(){$("#pc").onclick=()=>{const name=$("#pn").value.trim(),amt=+$("#pa").value,members=$("#pm").value.split("\n").map(s=>s.trim()).filter(Boolean).slice(0,60);if(!name||amt<=0||members.length<2){toast("Kumpletuhin: pangalan, hulog, at 2+ miyembro");return}
+pw.unshift({id:Date.now(),name,amt,freq:$("#pf").value,members,round:0,paid:{}});savePw();render()};
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const[i,j]=b.dataset.t.split(":");const g=pw[i],k=g.round+"-"+j;g.paid[k]=!g.paid[k];savePw();render()});
+document.querySelectorAll("[data-next]").forEach(b=>b.onclick=()=>{pw[b.dataset.next].round++;savePw();render()});
+document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const g=pw[b.dataset.del];openDlg(`<h3>Burahin ang “${esc(g.name)}”?</h3><p class="mut">Hindi na ito mababalik.</p><div class="row"><button class="btn ghost" id="no">Huwag</button><button class="btn red" id="yes">Burahin</button></div>`);$("#no").onclick=()=>dlg.close();$("#yes").onclick=()=>{pw.splice(b.dataset.del,1);savePw();dlg.close();render()}});
+document.querySelectorAll("[data-rem]").forEach(b=>b.onclick=()=>{const g=pw[b.dataset.rem];const un=g.members.filter((_,j)=>!g.paid[g.round+"-"+j]);copy(`Magandang araw po! Paalala para sa "${g.name}" ikot ${g.round+1}: ${peso(g.amt)} ang hulog. Si ${g.members[g.round]} ang kukuha ngayon. Wala pang hulog: ${un.join(", ")||"wala na, salamat po!"}. Salamat po!`)})}
+
+// ===== 3. PALENGKE =====
+const ITEMS=[["Bigas (regular)","kilo"],["Itlog (medium)","piraso"],["Manok (buo)","kilo"],["Baboy (liempo)","kilo"],["Bangus","kilo"],["Kamatis","kilo"],["Sibuyas (pula)","kilo"],["Bawang","kilo"],["Saging (lakatan)","kilo"],["Kangkong","tali"],["Mantika","litro"],["Gasolina","litro"]];
+let area=store.get("area","");
+const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+function stats(item){const ps=allPrices().filter(p=>p.item===item&&(!area||p.area.toLowerCase()===area.toLowerCase())).sort((a,b)=>b.ts-a.ts);if(!ps.length)return null;
+const week=ps.filter(p=>Date.now()-p.ts<7*864e5);const base=(week.length?week:ps).map(p=>p.price);const prev=ps.slice(1,8).map(p=>p.price);
+const spike=prev.length>=2&&ps[0].price>=med(prev)*1.15;return{m:med(base),n:base.length,lo:Math.min(...base),hi:Math.max(...base),last:ps[0],spike}}
+function viewPalengke(){const areas=[...new Set(allPrices().map(p=>p.area))].slice(0,40);
+return`<div class="grid"><section class="card"><h2>🧺 Palengke Price Watch</h2><p class="mut">Presyo ayon sa bayan o barangay, mula sa ulat ng mga kabayan. Walang sample na presyo dito, tunay na ulat lang.</p>
+<label for="ar">Lugar (bayan/lungsod)</label><input id="ar" list="al" value="${esc(area)}" placeholder="Hal. Candelaria, Quezon"><datalist id="al">${areas.map(a=>`<option value="${esc(a)}">`).join("")}</datalist>
+<h3 style="margin-top:16px">Mag-ulat ng presyo</h3><div class="row"><div><label for="pi">Paninda</label><select id="pi">${ITEMS.map(([n,u])=>`<option value="${esc(n)}">${esc(n)} / ${u}</option>`).join("")}</select></div><div><label for="pp">Presyo (₱)</label><input id="pp" type="number" step="0.01" min="0.01" inputmode="decimal"></div></div><button class="btn" style="margin-top:10px;width:100%" id="ps">Iulat ang presyo</button></section>
+<section class="card"><h3>Presyo ngayon${area?" sa "+esc(area):""}</h3><div id="pt">${ITEMS.map(([n,u])=>{const s=stats(n);return`<div class="m"><div><b>${esc(n)}</b><div class="mut">${s?`${s.n} ulat • ${peso(s.lo)}–${peso(s.hi)}`:"Wala pang ulat. Maging una!"}</div></div><div style="text-align:right">${s?`<b style="font-size:18px">${peso(s.m.toFixed(2))}</b>/${u}${s.spike?'<div class="spike">▲ Tumaas!</div>':""}`:"–"}</div></div>`}).join("")}</div></section></div>`}
+function bindPalengke(){$("#ar").onchange=e=>{area=e.target.value.trim();store.set("area",area);render()};
+$("#ps").onclick=async()=>{const a=$("#ar").value.trim(),price=+$("#pp").value;if(a.length<2){toast("Ilagay muna ang lugar");return}if(!(price>0&&price<100000)){toast("Maglagay ng tamang presyo");return}
+area=a;store.set("area",a);const o={item:$("#pi").value,price,area:a,ts:Date.now()};localPrices.unshift(o);store.set("prices",localPrices.slice(0,500));const ok=await shareRemote("prices",o);toast(ok?"Salamat! Naibahagi sa lahat.":"Naka-save sa phone mo.");render()}}
+
+// ===== 4. SUPORTA (donation) =====
+let amt=100;
+function openDon(){openDlg(`<h3>♥ Suportahan ang pag-aaral ni ${esc(DONATE.initials)}</h3><p class="mut">Libre ang Bantay Kabayan. Kung nakatulong ito sa iyo, malaking tulong ang kahit maliit na donasyon para sa gastusin ko sa kolehiyo. Maraming salamat po!</p>
+<div class="chips" id="am">${DONATE.amounts.map(a=>`<button class="chip ${a===amt?"on":""}" data-a="${a}">₱${a}</button>`).join("")}</div>
+${DONATE.methods.map((m,i)=>`<div class="verdict v-ok" style="margin-top:12px"><p style="margin:0">Magpadala ng <b class="sa">₱${amt}</b> sa:</p><p style="margin:4px 0"><b>${esc(m.name)}</b><br>Pangalan: <b>${esc(DONATE.initials)}</b><br>Account no.: <b>${esc(m.number)}</b></p><button class="btn gold" data-c="${i}" style="width:100%">Kopyahin ang ${esc(m.name)} no.</button></div>`).join("")}
+<div class="row" style="margin-top:12px"><button class="btn ghost" id="cl">Isara</button></div>
+<p class="mut">Buksan ang BPI app o GCash, ilagay ang account/mobile number at ang halaga. Salamat po!</p>`);
+document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{amt=+b.dataset.a;document.querySelectorAll("[data-a]").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".sa").forEach(s=>s.textContent="₱"+amt)});
+document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>copy(DONATE.methods[+b.dataset.c].number));
+$("#cl").onclick=()=>dlg.close()}
+$("#donTop").onclick=openDon;
+function viewSuporta(){return`<section class="card"><h2>♥ Suporta</h2><p>Gawa ng isang estudyanteng Pinoy. Libre at walang ads ang app na ito. Kung gusto mong tumulong sa gastusin sa kolehiyo, pumili ng halaga: ₱50, ₱100, ₱150, o ₱200.</p><button class="btn gold" id="dn" style="width:100%">Mag-donate</button></section>
+<section class="card"><h3>Tungkol sa app</h3><p class="mut">Bantay Kabayan: Bantay Scam + Paluwagan + Palengke. Gumagana kahit mahina ang signal (naka-save ang data sa device mo). Gumagana sa phone, tablet, at PC.</p><button class="btn ghost" id="th">Palitan ang theme</button></section>`}
+function bindSuporta(){$("#dn").onclick=openDon;$("#th").onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"}}
+
+// ===== shell =====
+const dlg=$("#dlg");function openDlg(h){$("#dlgIn").innerHTML=h;if(!dlg.open)dlg.showModal()}
+const TABS=[["bantay","🛡️","Bantay",viewBantay,bindBantay],["paluwagan","🤝","Paluwagan",viewPaluwagan,bindPw],["palengke","🧺","Palengke",viewPalengke,bindPalengke],["suporta","♥","Suporta",viewSuporta,bindSuporta]];
+let tab=(location.hash||"#bantay").slice(1);if(!TABS.some(t=>t[0]===tab))tab="bantay";
+function render(){const t=TABS.find(x=>x[0]===tab);$("#app").innerHTML=t[3]();t[4]();$("#nav").innerHTML=TABS.map(x=>`<button class="${x[0]===tab?"on":""}" data-tab="${x[0]}"><span>${x[1]}</span>${x[2]}</button>`).join("");document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;location.hash=tab;render();scrollTo(0,0)})}
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h)&&h!==tab){tab=h;render()}});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "appId": "ph.bantaykabayan.app",
+  "appName": "Bantay Kabayan",
+  "webDir": "www",
+  "backgroundColor": "#0038A8",
+  "android": { "allowMixedContent": false }
+}
